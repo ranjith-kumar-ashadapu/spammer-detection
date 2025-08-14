@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Spammer Detection{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-center mb-4">Admin Dashboard</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3>{{ total_users }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3>{{ total_tweets }}</h3>
+                <p>Total Tweets</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3>{{ spam_users }}</h3>
+                <p>Spam Users</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3>{{ fake_users }}</h3>
+                <p>Fake Users</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'view_all_users' %}" class="btn btn-primary btn-block mb-2">View All Users</a>
+                <a href="{% url 'view_spam_users' %}" class="btn btn-warning btn-block mb-2">View Spam Users</a>
+                <a href="{% url 'view_fake_users' %}" class="btn btn-danger btn-block mb-2">View Fake Users</a>
+                <a href="{% url 'view_all_tweets' %}" class="btn btn-info btn-block">View All Tweets</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>System Status</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Detection Rate:</strong> 
+                    {% widthratio spam_users total_users 100 %}% Spam Detection
+                </p>
+                <p><strong>Fake User Rate:</strong> 
+                    {% widthratio fake_users total_users 100 %}% Fake Users
+                </p>
+                <p><strong>System Status:</strong> 
+                    <span class="badge bg-success">Active</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

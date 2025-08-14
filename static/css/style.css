@@ -1,0 +1,107 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.card-header {
+    background-color: #007bff;
+    color: white;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.btn {
+    border-radius: 0.375rem;
+}
+
+.alert {
+    border-radius: 0.375rem;
+}
+
+.badge {
+    font-size: 0.75em;
+}
+
+.sentiment-positive {
+    color: #28a745;
+}
+
+.sentiment-negative {
+    color: #dc3545;
+}
+
+.sentiment-sexual {
+    color: #ffc107;
+}
+
+.sentiment-offensive {
+    color: #dc3545;
+}
+
+.sentiment-vulgar {
+    color: #343a40;
+}
+
+.sentiment-hateful {
+    color: #6c757d;
+}
+
+.tweet-card {
+    transition: transform 0.2s;
+}
+
+.tweet-card:hover {
+    transform: translateY(-2px);
+}
+
+.profile-info {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.trending-topic {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.trending-topic .card-body {
+    padding: 2rem;
+}
+
+.stats-card {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+}
+
+.admin-sidebar {
+    background-color: #343a40;
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.admin-sidebar .nav-link {
+    color: #ffffff;
+    padding: 10px 20px;
+    margin: 5px 0;
+    border-radius: 5px;
+}
+
+.admin-sidebar .nav-link:hover {
+    background-color: #495057;
+    color: #ffffff;
+}
+
+.admin-sidebar .nav-link.active {
+    background-color: #007bff;
+    color: #ffffff;
+}

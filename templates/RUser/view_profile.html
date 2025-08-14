@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Spammer Detection{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">Your Profile</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Username:</strong> {{ object.username }}</p>
+                        <p><strong>Email:</strong> {{ object.email }}</p>
+                        <p><strong>Phone:</strong> {{ object.phoneno }}</p>
+                        <p><strong>Account Type:</strong> 
+                            <span class="badge {% if object.actype == 'Spam Account' %}bg-danger{% else %}bg-success{% endif %}">
+                                {{ object.actype }}
+                            </span>
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Country:</strong> {{ object.country }}</p>
+                        <p><strong>State:</strong> {{ object.state }}</p>
+                        <p><strong>City:</strong> {{ object.city }}</p>
+                        <p><strong>User Type:</strong> 
+                            <span class="badge {% if object.utype == 'Fake User' %}bg-danger{% else %}bg-success{% endif %}">
+                                {{ object.utype }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                {% if object.actype == 'Spam Account' %}
+                    <div class="alert alert-danger">
+                        <strong>Account Flagged:</strong> {{ object.Reason }}
+                    </div>
+                {% endif %}
+                {% if object.utype == 'Fake User' %}
+                    <div class="alert alert-warning">
+                        <strong>User Flagged:</strong> {{ object.fureason }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

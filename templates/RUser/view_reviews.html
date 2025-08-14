@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}All Reviews - Spammer Detection{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-center mb-4">All Reviews</h2>
+        
+        {% for review in list_objects %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            Review by {{ review.uname }} for "{{ review.tname }}"
+                        </h6>
+                        <p class="card-text">{{ review.ureview }}</p>
+                        {% if review.feedback %}
+                            <p class="text-info"><strong>Feedback:</strong> {{ review.feedback }}</p>
+                        {% endif %}
+                        <small class="text-muted">{{ review.dt }}</small>
+                    </div>
+                    <div>
+                        <span class="badge 
+                            {% if review.sanalysis == 'Positive' %}bg-success
+                            {% elif review.sanalysis == 'Negative' %}bg-danger
+                            {% elif review.sanalysis == 'Sexual' %}bg-warning
+                            {% elif review.sanalysis == 'Offensive' %}bg-danger
+                            {% elif review.sanalysis == 'Vulgar' %}bg-dark
+                            {% elif review.sanalysis == 'Hateful' %}bg-secondary
+                            {% else %}bg-info{% endif %}">
+                            {{ review.sanalysis }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center">
+            <p>No reviews available.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

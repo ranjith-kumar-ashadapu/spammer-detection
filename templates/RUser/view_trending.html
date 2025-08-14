@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Trending Topics - Spammer Detection{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-center mb-4">Trending Topics</h2>
+        
+        <div class="row">
+            {% for topic in objects %}
+            {% if topic.topics %}
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">#{{ topic.topics }}</h5>
+                        <p class="card-text">
+                            <span class="badge bg-primary">{{ topic.dcount }} tweet{{ topic.dcount|pluralize }}</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>No trending topics available.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

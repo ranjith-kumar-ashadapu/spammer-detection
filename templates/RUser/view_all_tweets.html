@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}All Tweets - Spammer Detection{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-center mb-4">All Tweets</h2>
+        
+        {% for tweet in list_objects %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="card-title">{{ tweet.names }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">by {{ tweet.uname }} from {{ tweet.tcity }}</h6>
+                        <p class="card-text">{{ tweet.tdesc }}</p>
+                        {% if tweet.topics %}
+                            <p class="text-info"><strong>Topic:</strong> #{{ tweet.topics }}</p>
+                        {% endif %}
+                        <p class="text-muted"><strong>Purpose:</strong> {{ tweet.uses }}</p>
+                        <small class="text-muted">{{ tweet.created_at }}</small>
+                    </div>
+                    <div>
+                        <span class="badge 
+                            {% if tweet.sanalysis == 'Positive' %}bg-success
+                            {% elif tweet.sanalysis == 'Negative' %}bg-danger
+                            {% elif tweet.sanalysis == 'Sexual' %}bg-warning
+                            {% elif tweet.sanalysis == 'Offensive' %}bg-danger
+                            {% elif tweet.sanalysis == 'Vulgar' %}bg-dark
+                            {% elif tweet.sanalysis == 'Hateful' %}bg-secondary
+                            {% else %}bg-info{% endif %}">
+                            {{ tweet.sanalysis }}
+                        </span>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="{% url 'ratings' tweet.id %}" class="btn btn-outline-success btn-sm">
+                            👍 {{ tweet.ratings }}
+                        </a>
+                        <a href="{% url 'dislikes' tweet.id %}" class="btn btn-outline-danger btn-sm">
+                            👎 {{ tweet.dislikes }}
+                        </a>
+                        <a href="{% url 'Review' tweet.id %}" class="btn btn-outline-primary btn-sm">
+                            Review
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center">
+            <p>No tweets available.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

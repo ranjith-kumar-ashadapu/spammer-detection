@@ -1,0 +1,54 @@
+spammer_detection_project/
+├── manage.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── spammer_detection/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+├── Remote_User/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── migrations/
+│   │   └── __init__.py
+│   └── tests.py
+├── Admin_App/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── migrations/
+│   │   └── __init__.py
+│   └── tests.py
+├── templates/
+│   ├── base.html
+│   ├── RUser/
+│   │   ├── login.html
+│   │   ├── Register.html
+│   │   ├── ViewYourProfile.html
+│   │   ├── Post_Tweet.html
+│   │   ├── ViewAllTweets.html
+│   │   ├── Review.html
+│   │   ├── Viewreviews.html
+│   │   └── ViewTrending.html
+│   └── Admin/
+│       ├── AdminHome.html
+│       ├── ViewAllUsers.html
+│       ├── ViewSpamUsers.html
+│       └── ViewFakeUsers.html
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── main.js
+│   └── images/
+└── media/
